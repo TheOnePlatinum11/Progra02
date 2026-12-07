@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Desclasificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <main>
+    <section class="portada">
+      <div class="portada-fila">
+        <div class="pulgar izq" aria-hidden="true"></div>
+        <h1 class="titular">El<br>Desclasificador</h1>
+        <div class="pulgar der" aria-hidden="true"></div>
+      </div>
+      <p class="subtitulo fotocopia">
+        Desclasificando lo que el Tío Sam no quiere que sepas desde 2026
+      </p>
+      <a class="bajar titular" href="#buscar">&darr; Baja y busca ahora. &darr;</a>
+    </section>
+
+    <section class="seccion" id="buscar">
+      <div class="busqueda">
+        <div>
+          <h2 class="titular">Que quieres desclasificar hoy?</h2>
+
+          <form id="formulario" class="formulario" role="search">
+            <input id="consulta" type="search" name="q" autocomplete="off"
+                   placeholder="golpe de estado guatemala 1954" aria-label="Consulta">
+            <button class="boton" type="submit">Buscar</button>
+          </form>
+          <p id="estado" class="estado oliva" aria-live="polite"></p>
+
+          <ol id="resultados" class="resultados"></ol>
+        </div>
+
+        <img class="titeres quemada" src="/img/puppet.jpg"
+             alt="puppet">
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/comun.js"></script>
+  <script src="/js/buscador.js"></script>
+  <script>iniciarBuscador({ modo: "buscar" });</script>
+</body>
+</html>

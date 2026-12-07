@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estadísticas | El Desclasificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <main>
+    <header class="encabezado-pagina">
+      <h1 class="titular">Estadísticas</h1>
+      <p class="subtitulo fotocopia">Los números que la agencia no quiere que veas</p>
+    </header>
+
+    <section class="seccion">
+      <p id="aviso" class="estado oliva" aria-live="polite"></p>
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <div id="evaluaciones" class="numero titular">&mdash;</div>
+          <div class="etiqueta fotocopia">consultas evaluadas</div>
+        </div>
+        <div class="tarjeta">
+          <div id="participantes" class="numero titular">&mdash;</div>
+          <div class="etiqueta fotocopia">número de participantes</div>
+        </div>
+        <div class="tarjeta">
+          <div id="precision" class="numero titular">&mdash;</div>
+          <div class="etiqueta fotocopia">Precisión (P@10)</div>
+        </div>
+        <div class="tarjeta">
+          <div id="map" class="numero titular">&mdash;</div>
+          <div class="etiqueta fotocopia">MAP</div>
+        </div>
+        <div class="tarjeta">
+          <div id="mrr" class="numero titular">&mdash;</div>
+          <div class="etiqueta fotocopia">MRR</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion dos-columnas arriba">
+      <div class="grafico">
+        <h2 class="titulo-grafico titular">Precisión por consulta</h2>
+        <div id="grafico-consultas" class="barras-h"></div>
+      </div>
+      <div class="grafico">
+        <h2 class="titulo-grafico titular">Términos más consultados</h2>
+        <div id="grafico-terminos" class="barras-h"></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="grafico">
+        <h2 class="titulo-grafico titular">Precisión por posición</h2>
+        <p class="nota fotocopia">Qué tan seguido el resultado en cada puesto fue relevante.</p>
+        <div id="grafico-posiciones" class="barras-v"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/comun.js"></script>
+  <script src="/js/estadisticas.js"></script>
+</body>
+</html>

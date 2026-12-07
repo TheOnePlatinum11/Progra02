@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluar | El Desclasificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <main>
+    <header class="encabezado-pagina">
+      <h1 class="titular">Evaluar</h1>
+    </header>
+
+    <section class="seccion" id="buscar">
+      <div class="busqueda">
+        <div>
+          <label class="etiqueta-campo condensada fotocopia" for="nombre">Tu nombre</label>
+          <input id="nombre" class="campo" type="text" maxlength="60" autocomplete="name"
+                 placeholder="Nombre">
+
+          <p class="instrucciones fotocopia">Busca algo, marca los 10 resultados como relevantes o no y envía el formulario.</p>
+          <form id="formulario" class="formulario" role="search">
+            <input id="consulta" type="search" name="q" autocomplete="off"
+                   placeholder="operacion condor" aria-label="Consulta a evaluar">
+            <button class="boton" type="submit">Buscar</button>
+          </form>
+          <p id="estado" class="estado oliva" aria-live="polite"></p>
+          <p id="contador-juicios" class="contador-juicios fotocopia" aria-live="polite"></p>
+
+          <ol id="resultados" class="resultados"></ol>
+
+          <div id="envio" class="envio" hidden>
+            <button id="enviar" class="boton" type="button" disabled>Enviar resultados</button>
+            <p id="mensaje-envio" class="estado fotocopia" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <img class="titeres quemada" src="/img/see.jpg"
+             alt="see no evil">
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/comun.js"></script>
+  <script src="/js/buscador.js"></script>
+  <script>iniciarBuscador({ modo: "evaluar" });</script>
+</body>
+</html>
