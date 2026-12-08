@@ -1,11 +1,15 @@
 // partes comunes: filtros, menu, pie y toner
 
+// Si la pagina la sirve servidor.py, la API esta en el mismo origen.
+// Si se abre el html directo (file://), se usa el servidor local.
+const API = location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+
 const PAGINAS = [
-  { ruta: "/", nombre: "Buscar" },
-  { ruta: "/evaluar", nombre: "Evaluar" },
-  { ruta: "/estadisticas", nombre: "Estadísticas" },
-  { ruta: "/mision", nombre: "Nuestra misión" },
-  { ruta: "/memes", nombre: "Memes" },
+  { ruta: "index.html", nombre: "Buscar" },
+  { ruta: "evaluar.html", nombre: "Evaluar" },
+  { ruta: "estadisticas.html", nombre: "Estadísticas" },
+  { ruta: "mision.html", nombre: "Nuestra misión" },
+  { ruta: "memes.html", nombre: "Memes" },
 ];
 
 // filtro svg de fotocopia: bordes feos y disparejos
@@ -39,7 +43,8 @@ function insertarFiltros() {
 }
 
 function insertarEncabezado() {
-  const rutaActual = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
+  // vale igual para /evaluar que para evaluar.html o file:///.../evaluar.html
+  const rutaActual = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index";
 
   const encabezado = document.createElement("header");
   encabezado.className = "encabezado";
@@ -57,7 +62,7 @@ function insertarEncabezado() {
     const enlace = document.createElement("a");
     enlace.href = pagina.ruta;
     enlace.textContent = pagina.nombre;
-    if (pagina.ruta === rutaActual) enlace.setAttribute("aria-current", "page");
+    if (pagina.ruta.replace(/\.html$/, "") === rutaActual) enlace.setAttribute("aria-current", "page");
     item.appendChild(enlace);
     menu.appendChild(item);
   }
@@ -71,7 +76,7 @@ function insertarPie() {
   const pie = document.createElement("footer");
   pie.className = "pie";
   pie.innerHTML = `
-    <img class="quemada" src="/img/logoCrawler.png" alt="Logo: araña con sombrero del Tío Sam sobre América Latina">
+    <img class="quemada" src="img/logoCrawler.png" alt="Logo: araña con sombrero del Tío Sam sobre América Latina">
     <span class="fotocopia">El Desclasificador &middot; Recuperación de la Información Textual &middot; 2026<br>
     <span class="oliva">Visit www.eldesclasificador.local</span></span>`;
   document.body.appendChild(pie);

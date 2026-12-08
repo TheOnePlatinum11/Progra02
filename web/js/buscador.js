@@ -33,7 +33,7 @@ function iniciarBuscador({ modo = "buscar" } = {}) {
     actualizarContador();
 
     try {
-      const respuesta = await fetch(`/api/buscar?q=${encodeURIComponent(consulta)}&k=10`);
+      const respuesta = await fetch(`${API}/api/buscar?q=${encodeURIComponent(consulta)}&k=10`);
       if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
       const datos = await respuesta.json();
       ultimaBusqueda = datos;
@@ -158,7 +158,7 @@ function iniciarBuscador({ modo = "buscar" } = {}) {
     };
 
     try {
-      const respuesta = await fetch("/api/resultados", {
+      const respuesta = await fetch(`${API}/api/resultados`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(datos),
@@ -180,7 +180,11 @@ function iniciarBuscador({ modo = "buscar" } = {}) {
     const consulta = entrada.value.trim();
     if (!consulta) return;
     // ?q= en la url para recargar o compartir
-    history.replaceState(null, "", `?q=${encodeURIComponent(consulta)}#buscar`);
+    try {
+      history.replaceState(null, "", `?q=${encodeURIComponent(consulta)}#buscar`);
+    } catch {
+      // algunos navegadores no dejan cambiar la url en file://
+    }
     buscar(consulta);
   });
 

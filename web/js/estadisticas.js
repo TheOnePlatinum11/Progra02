@@ -50,7 +50,7 @@ async function cargarEstadisticas() {
   const aviso = document.getElementById("aviso");
   let datos;
   try {
-    const respuesta = await fetch("/api/estadisticas");
+    const respuesta = await fetch(`${API}/api/estadisticas`);
     if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
     datos = await respuesta.json();
   } catch (error) {
