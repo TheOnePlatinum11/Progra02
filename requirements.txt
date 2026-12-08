@@ -1,0 +1,3 @@
+nltk
+# Los índices Lucene necesitan Java 21+ y lucene/lib/lucene-core-*.jar
+# (ver lucene/README.md); no se instalan con pip.

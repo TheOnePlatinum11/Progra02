@@ -288,10 +288,14 @@ def priorDoc(doc: dict) -> float:
     return 1.0
 
 
-def buscar(indice: Indice, consulta: str, topk: int = 10, multilingue: bool = True,
+def buscar(indice, consulta: str, topk: int = 10, multilingue: bool = True,
            usarDiccionario: bool = True, priores: bool = True, diversidad: bool = True):
     # bm25 con OR, devuelve (resultados, total, terminos)
     # TODO: NOT, frase exacta, filtros y snippets
+    if getattr(indice, "esLucene", False):
+        # el índice Lucene se busca con Lucene; el adaptador normaliza la
+        # consulta y devuelve el mismo formato que este buscador
+        return indice.buscar(consulta, topk)
     N = indice.stats["N"]
     avgdl = indice.stats["avgdl"]
     docs = indice.docs
